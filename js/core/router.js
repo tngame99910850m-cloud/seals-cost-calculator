@@ -10,6 +10,7 @@ const TITLES = {
   suppliers:['Suppliers','Spend and price changes by supplier'],
   variance:['Stock & Variance','Theoretical vs actual usage — find loss & waste'],
   history:['History','A log of every change to your data'],
+  inventory:['Inventory Requests','Stock in/out requests with dual warehouse & admin approval'],
   team:['Team','Who can sign in, and what they can do'],
   roles:['Roles & Permissions','What each role can see and edit'],
   audit:['Audit','Security and admin activity'],
