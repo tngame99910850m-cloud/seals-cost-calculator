@@ -64,17 +64,6 @@ function migrate(s){
     .map(r=>({ name:safeRoleName(r.name), perms:r.perms||{} }));
   s.customCategories = (Array.isArray(s.customCategories) ? s.customCategories : [])
     .filter(c=>typeof c==='string' && c.trim()).map(c=>c.trim().slice(0,40)).slice(0,50);
-  s.invRequests = (Array.isArray(s.invRequests) ? s.invRequests : []).filter(r=>r&&r.id).map(r=>({
-    id:r.id, type: r.type==='out'?'out':'in',
-    status:['pending','review','completed','rejected'].includes(r.status)?r.status:'pending',
-    items:(Array.isArray(r.items)?r.items:[]).filter(x=>x&&x.ingredient)
-      .map(x=>({ingredient:String(x.ingredient).slice(0,80),qty:+x.qty||0,unit:String(x.unit||'').slice(0,12)})),
-    note:String(r.note||'').slice(0,300),
-    createdBy:String(r.createdBy||'local').slice(0,120), createdAt:+r.createdAt||Date.now(),
-    approvals:(Array.isArray(r.approvals)?r.approvals:[]).slice(0,2)
-      .map(a=>({by:String((a&&a.by)||'').slice(0,120), at:+(a&&a.at)||Date.now()})),
-    rejectedBy: r.rejectedBy?String(r.rejectedBy).slice(0,120):null, rejectedAt:+r.rejectedAt||null
-  }));
   s.log = Array.isArray(s.log) ? s.log.slice(0,400) : [];
   return s;
 }
