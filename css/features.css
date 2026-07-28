@@ -16,6 +16,19 @@
   .inv-row-body { font-size: 13px; color: var(--text-1); }
   .inv-items { font-weight: 600; }
   .inv-row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* ---- Inventory Requests: line editor (ingredient/qty/unit/price/cost/total/del) ---- */
+  .inv-line-head, .inv-line { display: grid; grid-template-columns: 1fr 56px 56px 72px 72px 78px 28px; gap: 8px; align-items: center; }
+  .inv-line-head { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; margin-bottom: 6px; padding: 0 2px; }
+  .inv-line { margin-bottom: 8px; }
+  .inv-line select, .inv-line input { padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-1); font-size: 12.5px; width: 100%; }
+  .inv-line .lc, .inv-line .lp { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 12.5px; color: var(--text-2); }
+  .inv-totals { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; background: var(--accent-soft); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-size: 12.5px; color: var(--text-2); }
+  :root[data-theme="dark"] .inv-totals { background: rgba(57,135,229,.08); }
+  .inv-totals b { color: var(--text-1); font-weight: 700; }
+  @media (max-width: 720px){
+    .inv-line-head, .inv-line { grid-template-columns: 1fr 44px 44px 60px 60px 66px 24px; }
+  }
   /* ---- Cloud sync + auth ---- */
   #cloudBtn { font-size: 12.5px; padding: 8px 12px; }
   #cloudBtn.on { color: var(--good-text); border-color: rgba(12,163,12,.4); background: rgba(12,163,12,.08); }
