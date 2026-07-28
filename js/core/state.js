@@ -67,8 +67,11 @@ function migrate(s){
   s.invRequests = (Array.isArray(s.invRequests) ? s.invRequests : []).filter(r=>r&&r.id).map(r=>({
     id:r.id, type: r.type==='out'?'out':'in',
     status:['pending','review','completed','rejected'].includes(r.status)?r.status:'pending',
+    requestorName:String(r.requestorName||'').slice(0,80), requestorTitle:String(r.requestorTitle||'').slice(0,80),
+    department:String(r.department||'').slice(0,80), location:String(r.location||'').slice(0,120),
     items:(Array.isArray(r.items)?r.items:[]).filter(x=>x&&x.ingredient)
-      .map(x=>({ingredient:String(x.ingredient).slice(0,80),qty:+x.qty||0,unit:String(x.unit||'').slice(0,12)})),
+      .map(x=>({ingredient:String(x.ingredient).slice(0,80),qty:+x.qty||0,unit:String(x.unit||'').slice(0,12),
+        price:+x.price||0, cost:+x.cost||0})),
     note:String(r.note||'').slice(0,300),
     createdBy:String(r.createdBy||'local').slice(0,120), createdAt:+r.createdAt||Date.now(),
     approvals:(Array.isArray(r.approvals)?r.approvals:[]).slice(0,2)
