@@ -114,10 +114,11 @@ const isAdmin=()=>rolesActive()&&myRole==='admin';
 const SECTIONS=[
   {key:'dashboard',label:'Dashboard'},{key:'menu',label:'Menu Items'},{key:'recipes',label:'Recipes'},
   {key:'ingredients',label:'Ingredients'},{key:'categories',label:'Categories'},
-  {key:'reports',label:'Reports'},{key:'alerts',label:'Alerts'},{key:'suppliers',label:'Suppliers'},{key:'variance',label:'Stock & Variance'},{key:'history',label:'History'}
+  {key:'reports',label:'Reports'},{key:'alerts',label:'Alerts'},{key:'suppliers',label:'Suppliers'},{key:'variance',label:'Stock & Variance'},
+  {key:'history',label:'History'},{key:'inventory',label:'Inventory Requests'}
 ];
 const VIEW_SECTION={ dashboard:'dashboard', menu:'menu', recipes:'recipes', ingredients:'ingredients',
-  categories:'categories', reports:'reports', alerts:'alerts', suppliers:'suppliers', variance:'variance', history:'history' };
+  categories:'categories', reports:'reports', alerts:'alerts', suppliers:'suppliers', variance:'variance', history:'history', inventory:'inventory' };
 const ADMIN_VIEWS=['team','roles','audit'];
 const isBuiltinRole=r=>['admin','editor','viewer'].includes(String(r||'').toLowerCase());
 function roleDef(name){ return (state.roleDefs||[]).find(r=>(r.name||'').toLowerCase()===String(name||'').toLowerCase()); }
