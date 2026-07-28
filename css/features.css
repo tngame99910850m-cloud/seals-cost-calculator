@@ -1,4 +1,21 @@
 /* JR,S Cost — cloud, roles, alerts, matrix, sandbox, insights, ask, notifications */
+  /* ---- Segmented filter tabs (Inventory Requests, etc) ---- */
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-2); font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .seg-btn:hover { border-color: var(--accent); }
+  .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ---- Status pill: In Review (blue, matches --s1) ---- */
+  .st-info { background: rgba(42,120,214,.13); color: var(--s1); } .st-info .dot { background: var(--s1); }
+
+  /* ---- Inventory Requests: request cards ---- */
+  .inv-row { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .inv-row:last-child { border-bottom: 0; }
+  .inv-row-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .inv-id { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+  .inv-row-body { font-size: 13px; color: var(--text-1); }
+  .inv-items { font-weight: 600; }
+  .inv-row-actions { display: flex; gap: 8px; justify-content: flex-end; }
   /* ---- Cloud sync + auth ---- */
   #cloudBtn { font-size: 12.5px; padding: 8px 12px; }
   #cloudBtn.on { color: var(--good-text); border-color: rgba(12,163,12,.4); background: rgba(12,163,12,.08); }
